@@ -1,0 +1,516 @@
+/* =========================================
+   VARIABLES GLOBALES
+   pratique pour changer les couleurs plus vite si on le souhaite plus tard
+   ========================================= */
+:root {
+  --noir:   #111111;
+  --gris:   #555555;
+  --clair:  #f4f2ee;   
+  --blanc:  #ffffff;
+  --accent: #b85c2c;   
+  --border: #e0dbd3;
+}
+
+/* pour evite les marges par defaut du navigateur */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html { scroll-behavior: smooth; } /* scroll fluide */
+body {
+  background: var(--blanc);
+  color: var(--noir);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+img {
+  display: block;
+  max-width: 100%; /* les imgs ne débordent pas */
+}
+
+a { color: var(--accent); }
+
+/* =========================================
+   sticky = reste en haut quand on scroll
+   ========================================= */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+}
+
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  color: var(--noir);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul a {
+  text-decoration: none;
+  color: var(--gris);
+  font-size: 0.85rem;
+  font-weight: 400;
+  transition: color 0.2s; 
+}
+
+nav ul a:hover { color: var(--accent); }
+
+/* =========================================
+   grid 2 colonnes : photo et  texte
+   ========================================= */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 92vh;
+}
+
+.hero-img-wrap { overflow: hidden; }
+
+.hero-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       
+  object-position: top center;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 5rem;
+  background: var(--clair);
+}
+
+.tag {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.hero-text h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 5vw, 5rem); /* taille fluide selon notre ecran */
+  line-height: 1.05;
+  color: var(--noir);
+  margin-bottom: 1.5rem;
+}
+
+.hero-text h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--gris);
+  max-width: 380px;
+  margin-bottom: 2.5rem;
+}
+
+/* bouton principal */
+.cta {
+  display: inline-block;
+  padding: 0.75rem 1.8rem;
+  background: var(--noir);
+  color: var(--blanc);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+.cta:hover { background: var(--accent); color: var(--blanc); }
+
+/* =========================================
+   SECTIONS GENERIQUES
+   ========================================= */
+.section { padding: 5rem 0; }
+
+/* fond  un peu coloré pour changer */
+.section-gray { background: var(--clair); }
+
+.section-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+  color: var(--noir);
+  margin-bottom: 0.5rem;
+}
+
+/* petit trait coloré sous les titres */
+.line {
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 2.5rem;
+}
+
+/* =========================================
+  bio texte et 
+   ========================================= */
+.bio-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.bio-left p {
+  color: var(--gris);
+  margin-bottom: 1rem;
+}
+
+.bio-left strong { color: var(--noir); font-weight: 500; }
+
+
+.chiffres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding: 2rem;
+  background: var(--blanc);
+  border: 1px solid var(--border);
+}
+
+.chiffre { text-align: center; }
+
+.nb {
+  display: block;
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+
+.lb {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gris);
+  margin-top: 0.2rem;
+}
+
+.bio-fig img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* légendes des figures */
+.bio-fig figcaption,
+.engage-fig figcaption {
+  font-size: 0.72rem;
+  color: var(--gris);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* =========================================
+   FILMS
+   grille responsive 3 colonnes
+   ========================================= */
+.films-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.film-card {
+  background: var(--blanc);
+  border: 1px solid var(--border);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.film-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+}
+
+.film-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.film-body { padding: 1.1rem 1.2rem 1.4rem; }
+
+.film-year {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.film-body h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin: 0.3rem 0 0.2rem;
+  color: var(--noir);
+}
+
+.film-body p {
+  font-size: 0.85rem;
+  color: var(--gris);
+  font-style: italic;
+}
+
+.film-body a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.film-body a:hover { text-decoration: underline; }
+
+/* =========================================
+   TIMELINE
+   ========================================= */
+.timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+/* ligne verticale de la timeline */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 80px 1fr; /* année et son contenu */
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-left: 0.5rem;
+  position: relative;
+}
+
+/* point sur la ligne */
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -1.85rem;
+  top: 0.55rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tl-year {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: var(--accent);
+  padding-top: 0.1rem;
+}
+
+.timeline strong {
+  display: block;
+  font-weight: 500;
+  color: var(--noir);
+  margin-bottom: 0.2rem;
+}
+
+.timeline p {
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+/* =========================================
+   ENGAGEMENT
+  texte et photo
+   ========================================= */
+.engage-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.engage-text p {
+  color: var(--gris);
+  margin-bottom: 1rem;
+}
+
+.engage-text strong { color: var(--noir); font-weight: 500; }
+
+.engage-list {
+  list-style: none;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.engage-list li {
+  font-size: 0.95rem;
+  color: var(--gris);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.engage-fig img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* =========================================
+   CONTACT
+ lien et formulaire
+   ========================================= */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.link-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.link-list a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: var(--gris);
+  padding: 0.6rem 0;
+  display: block;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s;
+}
+
+.link-list a:hover { color: var(--accent); }
+
+/* ---- formulaire ---- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+form label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gris);
+  margin-top: 0.8rem;
+}
+
+form input,
+form textarea {
+  background: var(--clair);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--noir);
+  outline: none;
+  resize: none;
+  transition: border-color 0.2s;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: var(--accent); }
+
+form button {
+  margin-top: 1.2rem;
+  padding: 0.8rem 2rem;
+  background: var(--noir);
+  color: var(--blanc);
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+form button:hover { background: var(--accent); }
+
+.form-msg {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* =========================================
+   footer
+   ========================================= */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--gris);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   resp
+   ========================================= */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-img-wrap { height: 50vw; }
+  .hero-text { padding: 3rem 2rem; }
+  .bio-layout,
+  .engage-layout,
+  .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .films-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 580px) {
+  nav ul { display: none; } /* menu caché sur tel */
+  .films-grid { grid-template-columns: 1fr; }
+  .chiffres { grid-template-columns: 1fr 1fr; }
+  footer { flex-direction: column; gap: 0.5rem; }
+}
